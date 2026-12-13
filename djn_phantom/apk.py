@@ -58,7 +58,6 @@ FRAMEWORK_MARKERS = [
 ]
 
 
-# ---------- binary AndroidManifest.xml (AXML) ----------
 def _read_utf8_string(data: bytes, offset: int) -> str:
     # AXML UTF-8 pool: u8/u16 char length, then u8/u16 byte length, then bytes + NUL
     pos = offset

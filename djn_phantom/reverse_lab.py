@@ -84,9 +84,7 @@ def _cstring(data: bytes, offset: int) -> str:
     return data[offset:end].decode("utf-8", errors="replace")
 
 
-# ---------------------------------------------------------------------------
 # ELF
-# ---------------------------------------------------------------------------
 
 def _analyze_elf(data: bytes) -> dict:
     if len(data) < 16:
@@ -332,9 +330,7 @@ def _analyze_elf(data: bytes) -> dict:
     }
 
 
-# ---------------------------------------------------------------------------
 # PE
-# ---------------------------------------------------------------------------
 
 def _analyze_pe(data: bytes) -> dict:
     if len(data) < 0x40 or data[:2] != b"MZ":
@@ -552,9 +548,7 @@ def _analyze_pe(data: bytes) -> dict:
     }
 
 
-# ---------------------------------------------------------------------------
 # Public API
-# ---------------------------------------------------------------------------
 
 def analyze_binary_bytes(data: bytes, filename: str = "binary") -> dict:
     """Statically analyze an ELF or PE binary held in memory.

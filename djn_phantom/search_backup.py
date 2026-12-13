@@ -94,7 +94,6 @@ def keyboard_shortcuts() -> list[dict]:
     ]
 
 
-# ---------------------------------------------------------------- search
 
 def _scrub_text(text: str, sensitive: list[str]) -> str:
     for value in sensitive:
@@ -246,7 +245,6 @@ def global_search(store, query: str, limit: int = 50) -> list[dict]:
     return results[:limit]
 
 
-# ---------------------------------------------------------------- backup
 
 def _table_exists(store, name: str) -> bool:
     row = store.conn.execute(

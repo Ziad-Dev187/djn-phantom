@@ -17,9 +17,7 @@ import math
 import secrets
 import struct
 
-# ---------------------------------------------------------------------------
 # Small shared helpers
-# ---------------------------------------------------------------------------
 
 def _int_to_bytes(value: int) -> bytes:
     if value < 0:
@@ -66,9 +64,7 @@ def integer_nth_root(value: int, degree: int) -> int | None:
     return None
 
 
-# ---------------------------------------------------------------------------
 # RSA: Wiener attack (small private exponent)
-# ---------------------------------------------------------------------------
 
 def continued_fraction(numerator: int, denominator: int) -> list[int]:
     """Terms of the continued-fraction expansion of numerator/denominator."""
@@ -137,9 +133,7 @@ def rsa_wiener(n: int, e: int, c: int | None = None) -> dict:
     return base
 
 
-# ---------------------------------------------------------------------------
 # RSA: Hastad broadcast attack
-# ---------------------------------------------------------------------------
 
 def _crt(residues: list[int], moduli: list[int]) -> int:
     """Chinese Remainder Theorem for pairwise coprime moduli."""
@@ -185,9 +179,7 @@ def rsa_hastad(pairs: list[tuple[int, int]], e: int) -> dict:
             "detail": "Message recovered by CRT and exact integer root."}
 
 
-# ---------------------------------------------------------------------------
 # RSA: common-factor (batch GCD) attack
-# ---------------------------------------------------------------------------
 
 def rsa_common_factor(moduli: list[int]) -> list[dict]:
     """Batch GCD: find moduli that share a prime factor.
@@ -233,9 +225,7 @@ def rsa_common_factor(moduli: list[int]) -> list[dict]:
     return results
 
 
-# ---------------------------------------------------------------------------
 # RSA: Franklin-Reiter related-message attack
-# ---------------------------------------------------------------------------
 
 def _poly_trim(poly: list[int], n: int) -> list[int]:
     poly = [coef % n for coef in poly]
@@ -340,9 +330,7 @@ def rsa_franklin_reiter(n: int, e: int, c1: int, c2: int, a: int, b: int) -> dic
             "detail": "Related messages recovered by polynomial GCD over Z_n."}
 
 
-# ---------------------------------------------------------------------------
 # Pure-Python AES-128 (FIPS-197), CBC/ECB modes, PKCS#7 padding
-# ---------------------------------------------------------------------------
 
 def _gf_mul(a: int, b: int) -> int:
     result = 0
@@ -536,9 +524,7 @@ def aes_cbc_decrypt(key: bytes, iv: bytes, ciphertext: bytes) -> bytes:
     return pkcs7_unpad(b"".join(blocks))
 
 
-# ---------------------------------------------------------------------------
 # Local laboratory: CBC padding oracle
-# ---------------------------------------------------------------------------
 
 PADDING_ORACLE_STEPS = [
     "The laboratory encrypts a known-format plaintext with AES-128-CBC and "
@@ -680,9 +666,7 @@ def padding_oracle_attack(oracle, iv: bytes, ciphertext: bytes,
             "detail": "Plaintext recovered from padding-validity answers only."}
 
 
-# ---------------------------------------------------------------------------
 # Local laboratory: ECB cut-and-paste
-# ---------------------------------------------------------------------------
 
 ECB_STEPS = [
     "The laboratory encrypts profiles of the form "
@@ -752,9 +736,7 @@ def ecb_forge_admin_result(lab: EcbLab, email: str = "user@example.com") -> dict
             "steps": lab.guidance()}
 
 
-# ---------------------------------------------------------------------------
 # Local laboratory: CBC bit flipping
-# ---------------------------------------------------------------------------
 
 CBC_BITFLIP_STEPS = [
     "The laboratory encrypts "
@@ -836,9 +818,7 @@ def cbc_bitflip_admin_result(lab: CbcLab, userdata: str = "A" * 16) -> dict:
             "steps": lab.guidance()}
 
 
-# ---------------------------------------------------------------------------
 # MD5 / SHA-1 length extension (pure-Python compression with custom state)
-# ---------------------------------------------------------------------------
 
 _MD5_SHIFTS = ([7, 12, 17, 22] * 4 + [5, 9, 14, 20] * 4 +
                [4, 11, 16, 23] * 4 + [6, 10, 15, 21] * 4)

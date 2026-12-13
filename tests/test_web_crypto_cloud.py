@@ -12,9 +12,7 @@ import unittest
 from djn_phantom import cloud_audit, crawler, crypto_extra, password_lab
 
 
-# --------------------------------------------------------------------------
 # Crawler
-# --------------------------------------------------------------------------
 
 PAGES = {
     "http://target.test/": (200, """<html><head><title>Home</title>
@@ -194,9 +192,7 @@ class CrawlerTests(unittest.TestCase):
         self.assertTrue(any("object-level" in c for c in result["checks"]))
 
 
-# --------------------------------------------------------------------------
 # Password lab
-# --------------------------------------------------------------------------
 
 class PasswordLabTests(unittest.TestCase):
     def test_weak_common_password(self):
@@ -257,9 +253,7 @@ class PasswordLabTests(unittest.TestCase):
             password_lab.markov_generate([], 3, seed=1)
 
 
-# --------------------------------------------------------------------------
 # Extra crypto
-# --------------------------------------------------------------------------
 
 class CryptoExtraTests(unittest.TestCase):
     def test_mt19937_clone_predicts(self):
@@ -348,9 +342,7 @@ class CryptoExtraTests(unittest.TestCase):
         self.assertEqual(labelled["slowest"], "y")
 
 
-# --------------------------------------------------------------------------
 # Cloud audit
-# --------------------------------------------------------------------------
 
 DOCKERFILE = """FROM python:latest
 WORKDIR /app

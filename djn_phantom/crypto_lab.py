@@ -176,7 +176,6 @@ def decode_chain(text: str, max_depth: int = 6) -> dict:
     }
 
 
-# ---------- hash identification ----------
 _HASH_BY_HEX_LEN = {
     32: [("MD5", 0, "raw-md5"), ("NTLM", 1000, "nt")],
     40: [("SHA-1", 100, "raw-sha1"), ("RIPEMD-160", 6000, "ripemd-160")],
@@ -224,7 +223,6 @@ def hash_id(value: str) -> dict:
             "suggested_commands": commands}
 
 
-# ---------- XOR ----------
 def xor_bruteforce(data: bytes, top: int = 10) -> list[dict]:
     if not data:
         raise ValueError("Data is empty")
@@ -261,7 +259,6 @@ def parse_bytes_input(text: str, encoding: str = "auto") -> bytes:
     return text.encode("utf-8")
 
 
-# ---------- RSA ----------
 def _is_probable_prime(n: int, rounds: int = 16) -> bool:
     if n < 2:
         return False
@@ -395,7 +392,6 @@ def rsa_decrypt(n: int, e: int, c: int, p: int | None = None, q: int | None = No
             "plaintext": _printable_text(raw) or raw.hex(), "plaintext_hex": raw.hex()}
 
 
-# ---------- JWT ----------
 def _b64url_decode(segment: str) -> bytes:
     segment = segment.strip()
     return base64.urlsafe_b64decode(segment + "=" * (-len(segment) % 4))

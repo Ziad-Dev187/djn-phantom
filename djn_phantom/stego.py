@@ -31,9 +31,7 @@ MAX_PIXELS = 64 * 1024 * 1024
 MAX_PREVIEW = 1000
 
 
-# --------------------------------------------------------------------------
 # Tool detection and command templates
-# --------------------------------------------------------------------------
 
 _STEGO_TOOLS = [
     ("steghide", "steghide",
@@ -90,9 +88,7 @@ def stego_commands(filename: str = "") -> list[dict]:
     ]
 
 
-# --------------------------------------------------------------------------
 # PNG decoder
-# --------------------------------------------------------------------------
 
 _PNG_CHANNELS = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}
 _PNG_CHANNEL_NAMES = {
@@ -275,9 +271,7 @@ def _parse_png_text_chunk(name: str, body: bytes) -> dict:
     return {"keyword": "", "text": body.decode("latin-1", "replace")[:500]}
 
 
-# --------------------------------------------------------------------------
 # BMP decoder
-# --------------------------------------------------------------------------
 
 def decode_bmp(data: bytes) -> dict:
     """Decode an uncompressed 24-bit or 32-bit BMP file to raw pixels.
@@ -345,9 +339,7 @@ def decode_bmp(data: bytes) -> dict:
     }
 
 
-# --------------------------------------------------------------------------
 # Image analysis
-# --------------------------------------------------------------------------
 
 def _channel_orders(channel_names: list[str]) -> list[tuple[str, list[int]]]:
     """Channel orders to test for LSB extraction, as (label, indices)."""
@@ -532,9 +524,7 @@ def analyze_image(data: bytes, filename: str = "") -> dict:
     }
 
 
-# --------------------------------------------------------------------------
 # WAV parsing
-# --------------------------------------------------------------------------
 
 def _samples_from_frames(frames: bytes, channels: int,
                          sample_width: int) -> list[float]:
@@ -613,9 +603,7 @@ def parse_wav(data: bytes) -> dict:
         return _parse_wav_manual(data)
 
 
-# --------------------------------------------------------------------------
 # Spectrogram
-# --------------------------------------------------------------------------
 
 def _dft_magnitudes(window: list[float], bins: int) -> list[float]:
     """Magnitudes of the first ``bins`` DFT bins of a real window."""
@@ -735,9 +723,7 @@ def spectrogram_svg(data: bytes, width: int = 800, height: int = 400) -> str:
     return "".join(parts)
 
 
-# --------------------------------------------------------------------------
 # DTMF detection (Goertzel)
-# --------------------------------------------------------------------------
 
 _DTMF_ROWS = [697, 770, 852, 941]
 _DTMF_COLS = [1209, 1336, 1477, 1633]
@@ -825,9 +811,7 @@ def detect_dtmf(samples: list[float], sample_rate: int) -> dict:
     return {"digits": "".join(digits), "segments": segments}
 
 
-# --------------------------------------------------------------------------
 # Morse audio detection
-# --------------------------------------------------------------------------
 
 _MORSE = {
     ".-": "A", "-...": "B", "-.-.": "C", "-..": "D", ".": "E",
@@ -944,9 +928,7 @@ def detect_morse(samples: list[float], sample_rate: int) -> dict:
     }
 
 
-# --------------------------------------------------------------------------
 # WAV analysis and dispatch
-# --------------------------------------------------------------------------
 
 def analyze_wav(data: bytes, filename: str = "") -> dict:
     """Analyse WAV audio: levels, waveform, spectrogram, DTMF, Morse."""

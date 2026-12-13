@@ -22,9 +22,7 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
-# --------------------------------------------------------------------------
 # Tool detection
-# --------------------------------------------------------------------------
 
 _FIRMWARE_TOOLS = [
     ("binwalk", "binwalk",
@@ -63,9 +61,7 @@ def detect_firmware_tools(which=shutil.which) -> list[dict]:
     return tools
 
 
-# --------------------------------------------------------------------------
 # Signature scanning
-# --------------------------------------------------------------------------
 
 _ELF_MACHINES = {
     0x03: "x86", 0x08: "mips", 0x14: "ppc", 0x15: "ppc64",
@@ -230,9 +226,7 @@ def scan_signatures(data: bytes) -> list[dict]:
     return found[:MAX_SIGNATURES]
 
 
-# --------------------------------------------------------------------------
 # Archive inventory
-# --------------------------------------------------------------------------
 
 _INTERESTING_RULES = [
     ("etc/shadow", "Password hashes"),
@@ -328,9 +322,7 @@ def archive_inventory(data: bytes) -> dict:
                     "extracted tree."}
 
 
-# --------------------------------------------------------------------------
 # QEMU plans and hardware notes
-# --------------------------------------------------------------------------
 
 _QEMU = {
     "arm": {
@@ -507,9 +499,7 @@ def uart_jtag_notes() -> list[str]:
     ]
 
 
-# --------------------------------------------------------------------------
 # Firmware analysis
-# --------------------------------------------------------------------------
 
 def _extraction_plan(signatures: list[dict], filename: str) -> list[dict]:
     target = shlex.quote(filename or "firmware.bin")

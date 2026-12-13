@@ -57,9 +57,7 @@ def _line_of(text: str, match) -> int:
     return text.count("\n", 0, match.start()) + 1
 
 
-# --------------------------------------------------------------------------
 # Shared secret scanning
-# --------------------------------------------------------------------------
 
 _SECRET_PATTERNS = [
     ("critical", "SECRET-AWS-KEY", "AWS access key id in plain text",
@@ -86,9 +84,7 @@ def _scan_secrets(text, findings):
                      _line_of(text, match), "secrets")
 
 
-# --------------------------------------------------------------------------
 # Dockerfile
-# --------------------------------------------------------------------------
 
 def _audit_dockerfile(text, findings):
     lines = text.splitlines()
@@ -147,9 +143,7 @@ def _audit_dockerfile(text, findings):
                      remediation, _line_of(text, match), "docker")
 
 
-# --------------------------------------------------------------------------
 # Kubernetes YAML (textual)
-# --------------------------------------------------------------------------
 
 def _audit_kubernetes(text, findings):
     rules = [
@@ -203,9 +197,7 @@ def _audit_kubernetes(text, findings):
                  "Bind a least-privilege Role instead.", None, "kubernetes")
 
 
-# --------------------------------------------------------------------------
 # Terraform
-# --------------------------------------------------------------------------
 
 def _audit_terraform(text, findings):
     rules = [
@@ -243,9 +235,7 @@ def _audit_terraform(text, findings):
                      remediation, _line_of(text, match), "terraform")
 
 
-# --------------------------------------------------------------------------
 # AWS JSON (IAM policies and service documents)
-# --------------------------------------------------------------------------
 
 def _walk(node, path=""):
     if isinstance(node, dict):
@@ -327,9 +317,7 @@ def _audit_aws_json(text, findings):
                          "Enable encryption at rest.", None, "aws")
 
 
-# --------------------------------------------------------------------------
 # Public API
-# --------------------------------------------------------------------------
 
 _AUDITORS = {"dockerfile": _audit_dockerfile, "kubernetes": _audit_kubernetes,
              "terraform": _audit_terraform, "aws_json": _audit_aws_json}

@@ -15,9 +15,7 @@ from collections import defaultdict
 _MASK32 = 0xFFFFFFFF
 
 
-# --------------------------------------------------------------------------
 # MT19937
-# --------------------------------------------------------------------------
 
 def _untemper(y: int) -> int:
     """Invert the MT19937 tempering transform for one 32-bit output."""
@@ -113,9 +111,7 @@ def clone_from_outputs(outputs, count: int = 10) -> list[int]:
 mt19937_next = clone_from_outputs
 
 
-# --------------------------------------------------------------------------
 # Linear congruential generator
-# --------------------------------------------------------------------------
 
 def _solve_congruence(a: int, b: int, modulus: int) -> list[int]:
     """All solutions of a*x = b (mod modulus), possibly empty."""
@@ -185,9 +181,7 @@ def crack_lcg(states, modulus: int | None = None) -> dict:
     raise ValueError("No LCG parameters fit all supplied states.")
 
 
-# --------------------------------------------------------------------------
 # Elliptic curves over prime fields: y^2 = x^3 + a*x + b (mod p)
-# --------------------------------------------------------------------------
 
 Point = tuple[int, int] | None  # None is the point at infinity
 
@@ -328,9 +322,7 @@ def ecc_small_subgroup_lab(secret: int = 12345) -> dict:
     }
 
 
-# --------------------------------------------------------------------------
 # Timing side-channel helper
-# --------------------------------------------------------------------------
 
 def _stats(values: list[float]) -> dict:
     ordered = sorted(values)

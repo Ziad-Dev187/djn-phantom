@@ -89,7 +89,6 @@ def run_allowlisted(argv: list[str], confirm: bool = False, timeout: int = 120,
             "output": text, "truncated": truncated, "flags_found": flags}
 
 
-# ---------- sandboxed execution of unknown files ----------
 
 def detect_sandbox() -> dict:
     return {"bubblewrap": shutil.which("bwrap"),

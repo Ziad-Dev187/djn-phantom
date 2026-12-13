@@ -435,9 +435,7 @@ def compare_auth_states(anon, auth) -> dict:
     }
 
 
-# --------------------------------------------------------------------------
 # OpenAPI / Swagger analysis
-# --------------------------------------------------------------------------
 
 _METHODS = ("get", "post", "put", "patch", "delete", "head", "options", "trace")
 _ID_PARAM = re.compile(r"(^id$|_id$|Id$|uuid|guid)", re.IGNORECASE)
@@ -553,9 +551,7 @@ def analyze_openapi(document) -> dict:
     }
 
 
-# --------------------------------------------------------------------------
 # GraphQL analysis
-# --------------------------------------------------------------------------
 
 def graphql_introspection_query() -> str:
     """Return a standard full introspection query (send only if authorized)."""

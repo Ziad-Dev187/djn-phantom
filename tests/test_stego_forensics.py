@@ -13,9 +13,7 @@ import zlib
 from djn_phantom import firmware, forensics, stego
 
 
-# ----------------------------------------------------------------------
 # Fixture builders
-# ----------------------------------------------------------------------
 
 def _png_chunk(ctype, body):
     return (struct.pack(">I", len(body)) + ctype + body
@@ -150,9 +148,7 @@ def silence(duration, sample_rate=8000):
     return [0.0] * int(duration * sample_rate)
 
 
-# ----------------------------------------------------------------------
 # Steganography: images
-# ----------------------------------------------------------------------
 
 class PngStegoTests(unittest.TestCase):
     def test_png_lsb_flag_extraction_all_filters(self):
@@ -233,9 +229,7 @@ class PngStegoTests(unittest.TestCase):
             stego.analyze_image(b"not an image")
 
 
-# ----------------------------------------------------------------------
 # Steganography: audio
-# ----------------------------------------------------------------------
 
 class WavStegoTests(unittest.TestCase):
     def test_dtmf_detection(self):
@@ -298,9 +292,7 @@ class WavStegoTests(unittest.TestCase):
         self.assertEqual(dispatched["format"], "WAV")
 
 
-# ----------------------------------------------------------------------
 # Forensics
-# ----------------------------------------------------------------------
 
 class ForensicsParserTests(unittest.TestCase):
     def test_tool_detection_and_commands(self):
@@ -513,9 +505,7 @@ class TimelineTests(unittest.TestCase):
         self.assertIsNone(forensics.parse_timestamp("no date here"))
 
 
-# ----------------------------------------------------------------------
 # Firmware
-# ----------------------------------------------------------------------
 
 def make_tar(entries):
     buffer = io.BytesIO()

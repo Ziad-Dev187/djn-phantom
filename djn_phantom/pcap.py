@@ -18,9 +18,7 @@ import struct
 from collections import Counter, defaultdict
 from urllib.parse import parse_qsl, unquote, urlsplit
 
-# ---------------------------------------------------------------------------
 # Constants
-# ---------------------------------------------------------------------------
 
 _PCAP_MAGICS = {
     b"\xa1\xb2\xc3\xd4": (">", 1_000_000),   # big-endian, microseconds
@@ -60,9 +58,7 @@ def _text(raw: bytes) -> str:
     return raw.decode("utf-8", errors="replace")
 
 
-# ---------------------------------------------------------------------------
 # Capture container parsing (pcap / pcapng)
-# ---------------------------------------------------------------------------
 
 def _parse_classic_pcap(data: bytes, errors: list[str]):
     magic = data[:4]
@@ -164,9 +160,7 @@ def _parse_pcapng(data: bytes, errors: list[str]):
     return packets, interfaces
 
 
-# ---------------------------------------------------------------------------
 # Protocol decoders
-# ---------------------------------------------------------------------------
 
 def _decode_dns(payload: bytes) -> dict | None:
     if len(payload) < 12:
@@ -415,9 +409,7 @@ def _credentials_from_http(http: dict, src: str, dst: str, packet_no: int) -> li
     return found
 
 
-# ---------------------------------------------------------------------------
 # Packet dissection
-# ---------------------------------------------------------------------------
 
 def _dissect(packet: dict, number: int) -> dict:
     frame: bytes = packet["frame"]
@@ -549,9 +541,7 @@ def _dissect(packet: dict, number: int) -> dict:
     return info
 
 
-# ---------------------------------------------------------------------------
 # Public API
-# ---------------------------------------------------------------------------
 
 def analyze_pcap_bytes(data: bytes, filename: str = "capture.pcap") -> dict:
     """Analyze a pcap or pcapng capture held in memory.

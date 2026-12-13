@@ -21,9 +21,7 @@ from datetime import datetime, timezone
 FLAG_RE = re.compile(r"[A-Za-z][A-Za-z0-9_]{1,30}\{[^\s{}]{3,200}\}")
 
 
-# --------------------------------------------------------------------------
 # Tool detection and command templates
-# --------------------------------------------------------------------------
 
 _FORENSICS_TOOLS = [
     ("volatility3", ["vol", "vol3", "volatility3"], "volatility3",
@@ -157,9 +155,7 @@ def floss_commands(sample: str = "") -> list[dict]:
             for name, command, purpose in templates]
 
 
-# --------------------------------------------------------------------------
 # Indicator extraction
-# --------------------------------------------------------------------------
 
 _URL_RE = re.compile(r"https?://[^\s\"'<>)\]}]+")
 _EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -280,9 +276,7 @@ def _merge_iocs(collected: list[dict]) -> dict:
     return merged
 
 
-# --------------------------------------------------------------------------
 # Volatility output parsing
-# --------------------------------------------------------------------------
 
 _SUSPICIOUS_PROCESSES = {
     "mimikatz.exe", "psexec.exe", "psexesvc.exe", "nc.exe", "ncat.exe",
@@ -390,9 +384,7 @@ def parse_volatility_output(text: str) -> dict:
     }
 
 
-# --------------------------------------------------------------------------
 # YARA output parsing
-# --------------------------------------------------------------------------
 
 _YARA_STRING_RE = re.compile(r"^\s*(0x[0-9a-fA-F]+):(\$\w*):\s*(.*)$")
 
@@ -471,9 +463,7 @@ def _yara_result(matches: list[dict], text: str) -> dict:
     }
 
 
-# --------------------------------------------------------------------------
 # capa output parsing
-# --------------------------------------------------------------------------
 
 _ATTACK_ID_RE = re.compile(r"\bT\d{4}(?:\.\d{3})?\b")
 _CAPA_META_RE = re.compile(
@@ -636,9 +626,7 @@ def _capa_result(capabilities: list[dict], text: str) -> dict:
     }
 
 
-# --------------------------------------------------------------------------
 # FLOSS output parsing
-# --------------------------------------------------------------------------
 
 _FLOSS_SECTION_RE = re.compile(
     r"FLOSS\s+(static|stack|tight|decoded)\s+strings", re.I)
@@ -709,9 +697,7 @@ def _floss_result(grouped: dict[str, list[str]], text: str) -> dict:
     }
 
 
-# --------------------------------------------------------------------------
 # Timeline construction
-# --------------------------------------------------------------------------
 
 _ISO_RE = re.compile(
     r"(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}:\d{2}(?:\.\d+)?)"

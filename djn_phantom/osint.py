@@ -103,7 +103,6 @@ def dns_lookup(hostname: str) -> dict:
     return records
 
 
-# ---------- EXIF GPS extraction (JPEG APP1 / TIFF) ----------
 
 def _parse_tiff(data: bytes) -> dict | None:
     if len(data) < 8:

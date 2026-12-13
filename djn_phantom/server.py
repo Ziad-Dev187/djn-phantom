@@ -103,7 +103,6 @@ class _Handler(BaseHTTPRequestHandler):
     server: PhantomServer
     protocol_version = "HTTP/1.1"
 
-    # ---------- helpers ----------
     def log_message(self, fmt, *args):  # keep the console clean
         pass
 
@@ -168,7 +167,6 @@ class _Handler(BaseHTTPRequestHandler):
             raise ValueError("JSON body must be an object.")
         return data
 
-    # ---------- routing ----------
     def do_GET(self):
         try:
             self._route_get()

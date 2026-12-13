@@ -15,9 +15,7 @@ from __future__ import annotations
 import string
 import struct
 
-# ---------------------------------------------------------------------------
 # Packing helpers
-# ---------------------------------------------------------------------------
 
 def p64(value: int) -> bytes:
     """Pack an integer as a little-endian 64-bit word."""
@@ -39,9 +37,7 @@ def u32(data: bytes) -> int:
     return struct.unpack("<I", bytes(data[:4]).ljust(4, b"\x00"))[0]
 
 
-# ---------------------------------------------------------------------------
 # Cyclic (de Bruijn) patterns
-# ---------------------------------------------------------------------------
 
 def _de_bruijn(alphabet: bytes, n: int):
     """Yield the de Bruijn sequence B(len(alphabet), n) (FKM algorithm)."""
@@ -107,9 +103,7 @@ def cyclic_find(value, n: int = 4, endian: str = "little",
     return pattern.find(needle)
 
 
-# ---------------------------------------------------------------------------
 # ROP gadget search
-# ---------------------------------------------------------------------------
 
 _X86_REGS_64 = ["rax", "rcx", "rdx", "rbx", "rsp", "rbp", "rsi", "rdi"]
 _X86_REGS_32 = ["eax", "ecx", "edx", "ebx", "esp", "ebp", "esi", "edi"]
@@ -355,9 +349,7 @@ def find_rop_gadgets(data: bytes, arch: str = "x86_64", base: int = 0,
     return gadgets[:limit]
 
 
-# ---------------------------------------------------------------------------
 # Shellcode encoding
-# ---------------------------------------------------------------------------
 
 def xor_encode_shellcode(data: bytes, badchars: bytes = b"\x00") -> dict:
     """Encode shellcode with a single-byte XOR key avoiding bad characters.
@@ -386,9 +378,7 @@ def xor_encode_shellcode(data: bytes, badchars: bytes = b"\x00") -> dict:
                       "use a multi-byte, additive, or alphanumeric encoder."}
 
 
-# ---------------------------------------------------------------------------
 # Format string helper
-# ---------------------------------------------------------------------------
 
 def format_string_leak(offset: int, count: int = 1) -> bytes:
     """Build a format string that leaks ``count`` stack slots from ``offset``."""
@@ -478,9 +468,7 @@ def format_string_helper(offset: int, writes=None, arch: str = "x86_64",
     }
 
 
-# ---------------------------------------------------------------------------
 # libc leak calculation
-# ---------------------------------------------------------------------------
 
 # Example offsets for Ubuntu glibc 2.31 (x86-64). These are provided as a
 # convenience starting point only; always confirm against the target libc

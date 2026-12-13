@@ -14,9 +14,7 @@ import unittest
 from djn_phantom import pcap, pwn_lab, reverse_lab
 
 
-# ---------------------------------------------------------------------------
 # Packet fixture builders
-# ---------------------------------------------------------------------------
 
 def _ethernet(payload: bytes, ethertype: int = 0x0800) -> bytes:
     return bytes.fromhex("aabbccddeeff") + bytes.fromhex("112233445566") + \
@@ -184,9 +182,7 @@ class PcapTests(unittest.TestCase):
             self.assertIn(heading, markdown)
 
 
-# ---------------------------------------------------------------------------
 # ELF fixture
-# ---------------------------------------------------------------------------
 
 def _minimal_elf() -> bytes:
     dynstr = b"\x00__stack_chk_fail\x00puts\x00main\x00printf_chk\x00libc.so.6\x00"
@@ -278,9 +274,7 @@ def _minimal_elf() -> bytes:
     return bytes(data)
 
 
-# ---------------------------------------------------------------------------
 # PE fixture
-# ---------------------------------------------------------------------------
 
 def _minimal_pe() -> bytes:
     data = bytearray(0xA00)

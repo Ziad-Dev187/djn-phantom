@@ -60,7 +60,6 @@ class Vault:
         self._enc_key = hmac.new(self._master, b"djn-phantom/enc", hashlib.sha256).digest()
         self._mac_key = hmac.new(self._master, b"djn-phantom/mac", hashlib.sha256).digest()
 
-    # ----- construction -----
     @classmethod
     def from_passphrase(cls, passphrase: str, salt: bytes,
                         iterations: int = 600_000) -> "Vault":
@@ -102,7 +101,6 @@ class Vault:
             return cls.from_passphrase(passphrase, salt)
         return cls.from_device_key(key_path)
 
-    # ----- encryption -----
     def encrypt(self, plaintext: str) -> str:
         if plaintext is None:
             plaintext = ""

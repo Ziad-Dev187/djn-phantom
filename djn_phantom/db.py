@@ -193,7 +193,6 @@ class Store:
         self.conn.commit()
         return salt
 
-    # ---------- challenges ----------
     def add_challenge(self, name, category="misc", points=0, flag_format="",
                       status="not_started", target="", tags="", source="",
                       external_id="", description="") -> int:
@@ -260,7 +259,6 @@ class Store:
         self.conn.commit()
         return cur.rowcount > 0
 
-    # ---------- notes / timeline ----------
     def add_note(self, challenge_id: int, body: str) -> int:
         self.require_challenge(challenge_id)
         body = (body or "").strip()
@@ -294,7 +292,6 @@ class Store:
         ).fetchall()
         return [dict(r) for r in rows]
 
-    # ---------- flags ----------
     def add_flag_attempt(self, challenge_id: int, flag: str) -> dict:
         """Record a flag attempt; duplicate=True if the same flag was already recorded."""
         ch = self.require_challenge(challenge_id)
@@ -358,7 +355,6 @@ class Store:
                 found.append(val)
         return found
 
-    # ---------- loot ----------
     def add_loot(self, challenge_id: int | None, kind: str, value: str,
                  label: str = "", source: str = "") -> int:
         if challenge_id is not None:
@@ -391,7 +387,6 @@ class Store:
             out.append(d)
         return out
 
-    # ---------- meta / secrets / fingerprints ----------
     def set_meta(self, key: str, value: str) -> None:
         self.conn.execute(
             "INSERT INTO meta(key,value) VALUES(?,?) "
