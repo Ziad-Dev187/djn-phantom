@@ -121,7 +121,10 @@ def data_extraction_plan(package: str = "com.example.app",
     for step in steps:
         step["command"] = " ".join(shlex.quote(a) for a in step["argv"])
     return {"package": package, "steps": steps,
-            "note": "run-as works only for debuggable applications. "
+            "note": "These steps run through adb shell, which the "
+                "execution gate refuses; they are copy-ready "
+                "templates for your own terminal. run-as works only "
+                "for debuggable applications. "
                     "Extracted data may contain credentials; store it "
                     "as loot so it is encrypted at rest."}
 
