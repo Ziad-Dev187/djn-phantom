@@ -46,7 +46,11 @@ class OOBListener:
                     self.send_response(404)
                     self.end_headers()
                     return
-                length = min(int(self.headers.get("Content-Length") or 0), MAX_BODY)
+                try:
+                    length = int(self.headers.get("Content-Length") or 0)
+                except ValueError:
+                    length = 0
+                length = max(0, min(length, MAX_BODY))
                 body = self.rfile.read(length) if length else b""
                 hit = {
                     "method": self.command,

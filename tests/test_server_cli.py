@@ -1,4 +1,5 @@
 import base64
+import http.client
 import json
 import sys
 import tempfile
@@ -125,6 +126,22 @@ class ServerTests(unittest.TestCase):
         status, _body, _headers = self._request(
             "/?token=wrong-token")
         self.assertEqual(status, 401)
+
+    def test_negative_content_length_is_rejected(self):
+        conn = http.client.HTTPConnection("127.0.0.1", self.port,
+                                          timeout=5)
+        conn.putrequest("POST", "/api/challenges", skip_host=True,
+                        skip_accept_encoding=True)
+        conn.putheader("Host", f"127.0.0.1:{self.port}")
+        conn.putheader("X-Phantom-Token", self.server.session_token)
+        conn.putheader("Content-Type", "application/json")
+        conn.putheader("Content-Length", "-1")
+        conn.endheaders()
+        response = conn.getresponse()
+        body = response.read()
+        conn.close()
+        self.assertEqual(response.status, 400)
+        self.assertIn(b"Content-Length", body)
 
     def test_csp_has_no_unsafe_inline_and_static_assets_load(self):
         status, body, headers = self._request("/")

@@ -195,6 +195,9 @@ class _Handler(BaseHTTPRequestHandler):
 
     def _read_body(self) -> bytes:
         length = int(self.headers.get("Content-Length") or 0)
+        if length < 0:
+            # rfile.read(-1) would block until the client goes away.
+            raise ValueError("Invalid Content-Length.")
         if length > MAX_BODY:
             raise ValueError("Request body exceeds the 64 MB limit.")
         return self.rfile.read(length) if length else b""

@@ -171,6 +171,8 @@ class _TeamHandler(BaseHTTPRequestHandler):
             return
         try:
             length = int(self.headers.get("Content-Length") or 0)
+            if length < 0:
+                raise ValueError("Invalid Content-Length.")
             if length > 4 * 1024 * 1024:
                 raise ValueError("Payload too large.")
             envelope = json.loads(self.rfile.read(length).decode("utf-8"))
