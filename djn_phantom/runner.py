@@ -450,7 +450,7 @@ def _validate_special(tool: str, positionals: list[str],
                 if (value or "").startswith("@"):
                     raise _reject(tool, "data from a local file")
         for value in values.get("F", []) + values.get("form", []):
-            if ":@" in (value or "") or (value or "").startswith("<"):
+            if "=@" in (value or "") or "=<" in (value or ""):
                 raise _reject(tool, "form upload from a local file")
         for name in ("b", "cookie"):
             for value in values.get(name, []):

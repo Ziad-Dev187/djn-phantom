@@ -29,6 +29,7 @@ class RunnerFlagPolicyTests(unittest.TestCase):
             ["curl", "-K", "curl.cfg", "http://127.0.0.1/"],
             ["curl", "-d", "@/etc/passwd", "http://127.0.0.1/"],
             ["curl", "-F", "file=@/etc/passwd", "http://127.0.0.1/"],
+            ["curl", "-F", "file=</etc/passwd", "http://127.0.0.1/"],
             ["curl", "file:///etc/passwd"],
             # Packet capture, decompiler output, firmware extraction.
             ["tshark", "-w", "x.pcap"],
@@ -79,6 +80,7 @@ class RunnerFlagPolicyTests(unittest.TestCase):
             ["nmap", "-p-", "--min-rate", "1000", "10.0.0.1"],
             ["nmap", "--script", "default", "10.0.0.1"],
             ["curl", "-i", "https://example.com/"],
+            ["curl", "-F", "name=value", "http://127.0.0.1/"],
             ["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}",
              "-u", "user:pass", "http://10.0.0.1/"],
             ["ffuf", "-u", "http://10.0.0.1/FUZZ", "-w", "words.txt"],
