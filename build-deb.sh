@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build a Debian package for Djn Phantom (source installation; open source).
+# Build a Debian package for Djn Phantom (source installation; source-available).
 # Output: dist/djn-phantom_<version>_all.deb
 set -eu
 
