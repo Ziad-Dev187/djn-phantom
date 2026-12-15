@@ -1,0 +1,57 @@
+:root{--bg:#07060d;--panel:#0e0b1c;--panel2:#14102a;--line:#3b2d63;--text:#e6e2f5;
+--muted:#a79fc4;--violet:#8b5cf6;--violet2:#b79cff;--toxic:#7dff9a;--danger:#ff7d9c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#241547 0,var(--bg) 55%);
+color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:1.4rem 2rem;border-bottom:1px solid var(--line);display:flex;
+justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem}
+h1{margin:0;font-size:1.7rem;letter-spacing:.04em}h1 span{color:var(--violet2)}
+.sub{color:var(--muted);font-size:.9rem}.ver{color:var(--toxic);font-family:ui-monospace,monospace}
+nav{display:flex;gap:.4rem;flex-wrap:wrap;padding:.8rem 2rem 0}
+nav button{background:var(--panel);color:var(--muted);border:1px solid var(--line);
+padding:.55rem 1rem;border-radius:999px;cursor:pointer;font-size:.95rem}
+nav button.active{background:var(--violet);color:#fff;border-color:var(--violet)}
+main{padding:1.2rem 2rem 3rem;max-width:1200px;margin:auto}
+section.tab{display:none}section.tab.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+padding:1.1rem 1.2rem;margin-bottom:1rem}
+h2{margin:.1rem 0 1rem;font-size:1.15rem;color:var(--violet2)}
+label{display:block;color:var(--muted);font-size:.85rem;margin:.6rem 0 .25rem}
+input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);
+color:var(--text);border-radius:8px;padding:.55rem .7rem;font:inherit}
+textarea{min-height:5rem}button.action{background:var(--violet);color:#fff;border:0;
+padding:.6rem 1.2rem;border-radius:8px;cursor:pointer;margin-top:.8rem;font:inherit}
+button.ghost{background:transparent;color:var(--violet2);border:1px solid var(--line);
+padding:.45rem .9rem;border-radius:8px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+pre{background:#05040a;border:1px solid var(--line);border-radius:10px;padding:1rem;
+overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:.86rem;line-height:1.5}
+code{color:var(--toxic);font-family:ui-monospace,monospace}
+.cmd{display:flex;justify-content:space-between;gap:1rem;align-items:center;
+background:#05040a;border:1px solid var(--line);border-radius:8px;padding:.5rem .8rem;margin:.4rem 0}
+.cmd code{word-break:break-all}.muted{color:var(--muted)}.err{color:var(--danger)}
+table{width:100%;border-collapse:collapse}td,th{padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:left}
+.pill{display:inline-block;padding:.1rem .6rem;border-radius:999px;border:1px solid var(--line);font-size:.8rem}
+.ok{color:var(--toxic)}.bad{color:var(--danger)}
+ul{line-height:1.7}.stat{font-size:2rem;color:var(--violet2)}
+#palette{display:none;position:fixed;inset:0;background:rgba(3,2,8,.8);z-index:50}
+#palette.open{display:block}.palette-box{max-width:640px;margin:10vh auto;background:var(--panel);
+border:1px solid var(--line);border-radius:14px;padding:1rem}
+.palette-item{padding:.6rem .8rem;border-radius:8px;cursor:pointer}
+.palette-item:hover,.palette-item.sel{background:var(--panel2)}
+.check{display:flex;gap:.5rem;align-items:center;margin-top:.8rem;color:var(--muted)}
+.check input{width:auto}
+body.pro .guide{display:none}body.pro .card{padding:.7rem .9rem}
+body.pro main{max-width:1400px}.guide{border-left:3px solid var(--violet);
+padding:.4rem .8rem;color:var(--muted);margin:.6rem 0}
+.recipe-chain{min-height:3rem;border:1px dashed var(--line);border-radius:10px;padding:.6rem}
+.recipe-step{display:flex;gap:.6rem;align-items:center;background:var(--panel2);
+border:1px solid var(--line);border-radius:8px;padding:.45rem .7rem;margin:.35rem 0;cursor:grab}
+.recipe-step.dragging{opacity:.45}.recipe-step input{flex:1}
+.op-palette{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
+.graph-wrap{overflow:auto}.graph-node:hover rect{stroke-width:2.5}
+#ch-detail{display:none}
+.mode-select{width:auto;margin-left:1rem}
+.toxic-link{color:var(--toxic)}
+.tight{margin:.2rem}
+.graph-node{cursor:pointer}
+

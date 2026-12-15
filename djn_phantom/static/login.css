@@ -1,0 +1,4 @@
+body{background:#07060d;color:#e6e2f5;
+font-family:system-ui,sans-serif;display:grid;place-items:center;height:100vh;margin:0}
+main{max-width:34rem;padding:2rem;border:1px solid #3b2d63;border-radius:12px;background:#0e0b1c}
+h1{color:#b79cff}code{color:#7dff9a}

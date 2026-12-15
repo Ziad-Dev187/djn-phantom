@@ -335,13 +335,19 @@ class RecipeEditorAndServerTests(unittest.TestCase):
                 self.assertEqual(response.status, 200)
                 page = response.read().decode("utf-8")
             # Module sections live in the authenticated page, plus
-            # the current tabs and the drag-and-drop recipe editor.
+            # the current tabs. The script ships as a static asset
+            # (strict CSP), so its markers are checked there.
             for marker in ("tab-team", "tab-training", "tab-recipes",
                            "tab-agents", "tab-graph", "tab-credreuse",
-                           "tab-apkdeep", "rc-chain", "rc-palette",
-                           "dragstart", "recipeAdd", "runAgents",
-                           "loadGraph", "credPlan", "apkDeepPlan"):
+                           "tab-apkdeep", "rc-chain", "rc-palette"):
                 self.assertIn(marker, page)
+            with urllib.request.urlopen(
+                    f"http://127.0.0.1:{port}/static/app.js",
+                    timeout=5) as response:
+                script = response.read().decode("utf-8")
+            for marker in ("dragstart", "recipeAdd", "runAgents",
+                           "loadGraph", "credPlan", "apkDeepPlan"):
+                self.assertIn(marker, script)
             # Attack graph API.
             request = urllib.request.Request(
                 f"http://127.0.0.1:{port}/api/attack-graph",

@@ -93,6 +93,36 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertTrue(json.loads(body)["tools"])
 
+    def test_csp_has_no_unsafe_inline_and_static_assets_load(self):
+        status, body, headers = self._request("/")
+        self.assertEqual(status, 401)
+        csp = headers.get("Content-Security-Policy") or ""
+        self.assertNotIn("unsafe-inline", csp)
+        self.assertIn("script-src 'self'", csp)
+        self.assertIn(b"/static/login.css", body)
+
+        auth = {"X-Phantom-Token": self.server.session_token}
+        status, body, headers = self._request("/", headers=auth)
+        self.assertEqual(status, 200)
+        csp = headers.get("Content-Security-Policy") or ""
+        self.assertNotIn("unsafe-inline", csp)
+        self.assertIn(b"/static/app.js", body)
+        self.assertIn(b"/static/app.css", body)
+        self.assertNotIn(b"onclick=", body)
+        self.assertNotIn(b"onchange=", body)
+
+        status, body, headers = self._request("/static/app.js")
+        self.assertEqual(status, 200)
+        self.assertIn("javascript", headers.get("Content-Type") or "")
+        self.assertNotIn(b"unsafe-inline", body)
+        self.assertIn(b"data-action", body)
+
+        status, _body, _headers = self._request("/static/server.py")
+        self.assertEqual(status, 404)
+        status, _body, _headers = self._request(
+            "/static/%2e%2e%2fserver.py")
+        self.assertEqual(status, 404)
+
 
 class CliTests(unittest.TestCase):
     def test_cli_challenge_flow(self):

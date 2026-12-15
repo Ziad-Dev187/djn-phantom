@@ -19,7 +19,15 @@ def _sha256(path: Path) -> str:
 
 def package_files(base: Path | None = None) -> list[Path]:
     base = Path(base) if base else PACKAGE_DIR
-    return sorted(p for p in base.rglob("*.py") if "__pycache__" not in p.parts)
+    files = [p for p in base.rglob("*.py")
+             if "__pycache__" not in p.parts]
+    # The web front end ships as static assets; cover it too, so a
+    # modified script or stylesheet shows up in the manifest check.
+    static = base / "static"
+    if static.is_dir():
+        files += [p for p in static.iterdir()
+                  if p.suffix in (".js", ".css")]
+    return sorted(files)
 
 
 def build_manifest(base: Path | None = None) -> dict:

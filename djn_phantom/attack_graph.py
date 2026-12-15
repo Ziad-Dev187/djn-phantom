@@ -209,8 +209,7 @@ def render_svg(graph: dict, width: int = 1180) -> str:
             parts.append(
                 f'<g class="graph-node" data-node-id="{html.escape(entry["id"])}" '
                 f'data-kind="{kind}" data-label="{html.escape(entry["label"])}" '
-                f'data-detail="{html.escape(entry.get("detail", ""))}" '
-                f'style="cursor:pointer">'
+                f'data-detail="{html.escape(entry.get("detail", ""))}">'
                 f'<title>{html.escape(entry["label"])}'
                 f'{": " + html.escape(entry["detail"]) if entry.get("detail") else ""}'
                 f'</title>'
