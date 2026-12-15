@@ -15,6 +15,7 @@ import base64
 import json
 import re
 import secrets
+import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -219,16 +220,20 @@ class _Handler(BaseHTTPRequestHandler):
             self._route_get()
         except ValueError as exc:
             self._error(400, str(exc))
-        except Exception as exc:  # pragma: no cover
-            self._error(500, f"Internal error: {exc}")
+        except Exception:  # pragma: no cover
+            # Detail goes to the operator's console, not the client.
+            traceback.print_exc()
+            self._error(500, "Internal error.")
 
     def do_POST(self):
         try:
             self._route_post()
         except ValueError as exc:
             self._error(400, str(exc))
-        except Exception as exc:  # pragma: no cover
-            self._error(500, f"Internal error: {exc}")
+        except Exception:  # pragma: no cover
+            # Detail goes to the operator's console, not the client.
+            traceback.print_exc()
+            self._error(500, "Internal error.")
 
     def _route_get(self):
         if not self._host_ok():

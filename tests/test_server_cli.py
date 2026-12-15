@@ -143,6 +143,15 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(response.status, 400)
         self.assertIn(b"Content-Length", body)
 
+    def test_internal_error_does_not_leak_exception_text(self):
+        auth = {"X-Phantom-Token": self.server.session_token}
+        status, body, _headers = self._request(
+            "/api/terminal/run", data={"command": 123, "confirm": True},
+            headers=auth)
+        self.assertEqual(status, 500)
+        self.assertEqual(json.loads(body), {"error": "Internal error."})
+        self.assertNotIn(b"AttributeError", body)
+
     def test_csp_has_no_unsafe_inline_and_static_assets_load(self):
         status, body, headers = self._request("/")
         self.assertEqual(status, 401)
