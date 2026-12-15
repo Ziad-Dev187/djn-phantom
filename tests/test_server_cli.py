@@ -12,7 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from djn_phantom.cli import main as cli_main
 from djn_phantom.db import Store
-from djn_phantom.server import _host_allowed, create_server
+from djn_phantom.server import (_host_allowed, _token_matches,
+                                create_server)
 from djn_phantom.vault import Vault
 
 
@@ -109,6 +110,21 @@ class ServerTests(unittest.TestCase):
         status, _body, _headers = self._request(
             "/", headers={"Host": "evil.example.com"})
         self.assertEqual(status, 403)
+
+    def test_token_comparison_is_uniform(self):
+        self.assertTrue(_token_matches("abc", "abc"))
+        self.assertFalse(_token_matches("abd", "abc"))
+        self.assertFalse(_token_matches("", "abc"))
+        self.assertFalse(_token_matches(None, "abc"))
+        self.assertFalse(_token_matches("abc", ""))
+        # Non-ASCII input must not raise.
+        self.assertFalse(_token_matches("tökén", "abc"))
+        status, _body, _headers = self._request(
+            "/", headers={"X-Phantom-Token": "wrong-token"})
+        self.assertEqual(status, 401)
+        status, _body, _headers = self._request(
+            "/?token=wrong-token")
+        self.assertEqual(status, 401)
 
     def test_csp_has_no_unsafe_inline_and_static_assets_load(self):
         status, body, headers = self._request("/")

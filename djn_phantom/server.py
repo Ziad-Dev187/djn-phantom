@@ -89,6 +89,20 @@ def _host_allowed(host: str) -> bool:
     return (hostname or "").lower() in ("127.0.0.1", "localhost", "::1")
 
 
+def _token_matches(provided: str | None, expected: str) -> bool:
+    """Constant-time token comparison for every credential path.
+
+    Header, cookie, CSRF and query-string tokens all go through here
+    so no path falls back to a plain equality check. Values are
+    compared as UTF-8 bytes because compare_digest rejects non-ASCII
+    text.
+    """
+    if not provided or not expected:
+        return False
+    return secrets.compare_digest(str(provided).encode("utf-8"),
+                                  str(expected).encode("utf-8"))
+
+
 def _safe_filename(name: str) -> str:
     name = Path(name or "upload.bin").name
     return re.sub(r"[^A-Za-z0-9._\- ]", "_", name)[:120] or "upload.bin"
@@ -161,21 +175,23 @@ class _Handler(BaseHTTPRequestHandler):
         return _host_allowed(self.headers.get("Host") or "")
 
     def _authenticated(self) -> bool:
-        if self.headers.get("X-Phantom-Token") == self.server.session_token:
+        if _token_matches(self.headers.get("X-Phantom-Token"),
+                          self.server.session_token):
             return True
         cookie = self.headers.get("Cookie") or ""
         for part in cookie.split(";"):
             name, _, value = part.strip().partition("=")
-            if name == "phantom_session" and secrets.compare_digest(
+            if name == "phantom_session" and _token_matches(
                     value, self.server.session_token):
                 return True
         return False
 
     def _csrf_ok(self) -> bool:
-        if self.headers.get("X-Phantom-Token") == self.server.session_token:
+        if _token_matches(self.headers.get("X-Phantom-Token"),
+                          self.server.session_token):
             return True
-        return secrets.compare_digest(self.headers.get("X-Phantom-CSRF") or "",
-                                      self.server.csrf_token)
+        return _token_matches(self.headers.get("X-Phantom-CSRF"),
+                              self.server.csrf_token)
 
     def _read_body(self) -> bytes:
         length = int(self.headers.get("Content-Length") or 0)
@@ -218,7 +234,8 @@ class _Handler(BaseHTTPRequestHandler):
         path, query = parsed.path, parse_qs(parsed.query)
         if path.startswith("/static/"):
             return self._send_static(path[len("/static/"):])
-        if path == "/" and query.get("token", [""])[0] == self.server.session_token:
+        if path == "/" and _token_matches(query.get("token", [""])[0],
+                                          self.server.session_token):
             cookie = (f"phantom_session={self.server.session_token}; HttpOnly; "
                       "SameSite=Strict; Path=/")
             return self._send(302, b"", "text/plain",
