@@ -76,6 +76,19 @@ from .writeup import generate_writeup
 MAX_BODY = 64 * 1024 * 1024
 
 
+def _host_allowed(host: str) -> bool:
+    """Local Host header check (DNS-rebinding guard).
+
+    urlparse handles the bracketed IPv6 form ([::1]:8765) that a
+    plain split on ":" mangles.
+    """
+    try:
+        hostname = urlparse("//" + (host or "").strip()).hostname
+    except ValueError:
+        return False
+    return (hostname or "").lower() in ("127.0.0.1", "localhost", "::1")
+
+
 def _safe_filename(name: str) -> str:
     name = Path(name or "upload.bin").name
     return re.sub(r"[^A-Za-z0-9._\- ]", "_", name)[:120] or "upload.bin"
@@ -145,8 +158,7 @@ class _Handler(BaseHTTPRequestHandler):
         return self._send(200, body, content_types[name])
 
     def _host_ok(self) -> bool:
-        host = (self.headers.get("Host") or "").split(":")[0].strip().lower()
-        return host in ("127.0.0.1", "localhost", "::1", "[::1]")
+        return _host_allowed(self.headers.get("Host") or "")
 
     def _authenticated(self) -> bool:
         if self.headers.get("X-Phantom-Token") == self.server.session_token:

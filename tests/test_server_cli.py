@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from djn_phantom.cli import main as cli_main
 from djn_phantom.db import Store
-from djn_phantom.server import create_server
+from djn_phantom.server import _host_allowed, create_server
 from djn_phantom.vault import Vault
 
 
@@ -92,6 +92,23 @@ class ServerTests(unittest.TestCase):
         status, body, _ = self._request("/api/tools", headers=auth)
         self.assertEqual(status, 200)
         self.assertTrue(json.loads(body)["tools"])
+
+    def test_host_header_allows_ipv6_loopback(self):
+        for host in ("127.0.0.1", "127.0.0.1:8765", "localhost",
+                     "localhost:8765", "[::1]", "[::1]:8765"):
+            self.assertTrue(_host_allowed(host), host)
+        for host in ("", "example.com", "example.com:8765",
+                     "127.0.0.1.evil.com", "127.0.0.1@evil.com",
+                     "[::2]:8765", "0.0.0.0:8765"):
+            self.assertFalse(_host_allowed(host), host)
+        # End to end: a bracketed IPv6 Host reaches the login page
+        # instead of a 403.
+        status, _body, _headers = self._request(
+            "/", headers={"Host": f"[::1]:{self.port}"})
+        self.assertEqual(status, 401)
+        status, _body, _headers = self._request(
+            "/", headers={"Host": "evil.example.com"})
+        self.assertEqual(status, 403)
 
     def test_csp_has_no_unsafe_inline_and_static_assets_load(self):
         status, body, headers = self._request("/")
