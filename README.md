@@ -30,7 +30,14 @@ click around or script things depending on my mood.
 
 Commands it suggests are shown for copying. Anything that actually
 runs goes through a confirmation gate, from an allowlist, without a
-shell. That part I care about: a CTF tool should never surprise you.
+shell, and each tool only accepts its documented read and scan
+flags; unknown flags are rejected. Be clear about what that gate is:
+a guard against mistakes, not a sandbox. A confirmed command still
+runs with your own privileges and can read local files and use the
+network, and the confirmation is a checkbox in the same page, so it
+protects against accidents, not against a compromised page. Review
+every command before you confirm it, and use the sandbox helper for
+unknown files.
 
 ## Install
 
